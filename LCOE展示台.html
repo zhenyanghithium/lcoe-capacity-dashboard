@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>最优点邻域</title>
+<title>测算结果</title>
 <style>
 :root{color-scheme:dark;--bg:#10141c;--panel:#171e29;--ink:#edf2f8;--muted:#a9b6c6;--line:#303e50;--gold:#f8cc6c;--blue:#80b8ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button,select,input[type=number]{color:var(--ink);border:1px solid var(--line);border-radius:6px;background:#202a38;padding:6px 10px}button{cursor:pointer}button:hover{border-color:var(--blue)}button:disabled{opacity:.42;cursor:default}button.active{border-color:var(--gold);color:var(--gold);background:#342e22}input[type=range]{width:100%;accent-color:var(--gold)}input[type=checkbox]{accent-color:var(--gold)}select{width:100%;min-width:0}a{color:var(--blue)}header{height:70px;padding:13px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.5px}.subtitle{color:var(--muted);font-size:12px}.badge{font-size:12px;color:var(--gold)}main{display:grid;grid-template-columns:302px minmax(0,1fr);height:calc(100vh - 70px);min-height:600px}aside{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px}section{margin-bottom:18px}section+section{padding-top:15px;border-top:1px solid var(--line)}h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 9px}label.field{display:block;margin:9px 0}.field>span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.row{display:flex;gap:7px;align-items:center}.row>*{min-width:0}.row select{flex:1}.map{display:grid;grid-template-columns:56px minmax(0,1fr);gap:7px;align-items:center;margin:7px 0}.map label{font-size:12px;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:8px}.data-number{font-variant-numeric:tabular-nums}#sourceName{overflow-wrap:anywhere;font-size:12px}#status{font-size:12px;color:var(--muted);margin-top:8px;white-space:pre-line}#status.error{color:#ffb2a8}#loadButton{width:100%;border-color:var(--gold);color:var(--gold)}#applyButton{width:100%;margin-top:8px}#manualFields{display:none;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}#manualFields input{width:100%;padding:5px}.measure{display:flex;justify-content:space-between;font-size:13px}.measure strong{font-weight:500;color:var(--gold)}#bestDetails,#selection{font-size:13px}.controls{opacity:.45;pointer-events:none}.loaded .controls{opacity:1;pointer-events:auto}#viewport{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b2636,#10141c 76%)}#renderCanvas{width:100%;height:100%;display:block;touch-action:none;outline:none}#axisLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.axis-label{position:absolute;white-space:nowrap;font-size:12px;line-height:1.3;padding:1px 4px;text-shadow:0 1px 3px #000;transform:translate(-50%,-50%)}.origin-label{background:#151c26e6;border:1px solid #766447;border-radius:5px;color:var(--gold);padding:4px 8px;font-size:12px}.toolbar{position:absolute;left:18px;top:15px;right:18px;display:flex;gap:7px;flex-wrap:wrap;z-index:5}.toolbar button{background:#172130ed;font-size:12px}.view-title{position:absolute;top:65px;left:20px;pointer-events:none;color:var(--muted);font-size:12px}#legend{position:absolute;bottom:47px;right:24px;width:220px;background:#151c26e6;padding:8px 10px 10px;border-radius:7px;font-size:12px;pointer-events:auto;z-index:7;box-shadow:0 4px 18px #0003}.legend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;cursor:move;touch-action:none;user-select:none}.legend-head strong{font-size:12px;font-weight:500}.legend-head button{padding:1px 6px;font-size:11px;line-height:1.4;background:transparent}.floating-dragging{cursor:grabbing!important}#colorBar{height:9px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);margin:6px 0}.legend-values{display:flex;justify-content:space-between}.foot{position:absolute;bottom:13px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);pointer-events:none}#empty{position:absolute;inset:100px 30px 80px;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}#empty>div{max-width:430px}#empty strong{font-size:24px;font-weight:500}#empty p{color:var(--muted)}#tooltip{position:absolute;display:none;z-index:10;pointer-events:none;background:#0c111af2;border:1px solid var(--line);border-radius:7px;padding:10px 13px;font-size:12px;white-space:pre-line;max-width:280px}#sliceControls{display:none}#sliceValue{font-variant-numeric:tabular-nums}details{font-size:12px;color:var(--muted)}summary{cursor:pointer;color:var(--ink)}details p{margin:7px 0}#topRows{width:100%;font-size:11px;border-collapse:collapse;margin-top:8px}#topRows td,#topRows th{text-align:right;padding:4px 2px;border-bottom:1px solid var(--line)}#topRows th{color:var(--muted);font-weight:400}#topRows tr[data-id]{cursor:pointer}#topRows tr[data-id]:hover{background:#2a3544}#viewDirection{width:auto;max-width:190px;display:none;font-size:12px}.range-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.secondary{font-size:12px;color:var(--muted)}#exportButton,#imageButton{font-size:12px;flex:1}#gapInput{width:74px}#diagnostics{white-space:pre-line}.no-data{color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#colorDomain{width:130px}.small-select{width:120px}
@@ -79,6 +79,19 @@ main.sidebar-collapsed #sidebarToggle{left:8px}
 .main-legend-key{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .main-legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px #0007}
 .main-legend-dot.best{background:#f8cc6c}
+.main-legend-dot.slice-best{background:transparent;border:2px solid #35d7ff;box-shadow:0 0 0 1px #0b1824}
+#sliceBestLegend[hidden]{display:none}
+#sliceBestPanel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:2px 0 6px;border:0;border-bottom:1px solid #27313f;background:transparent;color:#a9b6c6;font-size:12px}
+#sliceBestPanel h3{margin:0;font-size:12px;font-weight:400;color:#a9b6c6;white-space:nowrap}
+#sliceBestDetails{display:flex;flex:1 1 240px;flex-wrap:wrap;gap:3px 12px}
+#sliceBestPanel .measure{font-size:12px;gap:6px;white-space:nowrap}
+#sliceBestPanel .measure strong{font-weight:400;color:#bbc5d2}
+#selectSliceBest{font-size:12px;min-height:28px;padding:4px 8px;background:#172130ed;border-color:#303e50;color:#bbc5d2;white-space:nowrap}
+#selectSliceBest:hover{border-color:#7b8a9c}
+#selectSliceBest:focus-visible{outline:2px solid #9aaabd;outline-offset:3px}
+.slice-best-label{background:#0c2637ef;border:1px solid #35d7ff;border-radius:5px;padding:4px 7px;font-size:13px;font-weight:600;text-shadow:none}
+.light-plot .slice-best-label{background:#edfbff;border-color:#006b82}
+@media(forced-colors:active){#sliceBestPanel,.slice-best-label{border-color:CanvasText}#selectSliceBest{border-color:ButtonText}}
 .main-legend-dot.selected{background:#ff4fd8;box-shadow:0 0 0 1px #0007,0 0 7px #ff4fd8aa}
 .main-legend-dot.missing{background:#fff;border:1px solid #9aa7b6}
 .light-plot #mainPointLegend{border-color:#cbd5e1;color:#52627a}
@@ -126,9 +139,24 @@ main#workspaceMain.sidebar-collapsed #sidebarRail::after{content:"›"}
 }
 </style>
 
+<style id="top-optimum-window">
+#plotTop{position:absolute;top:12px;left:18px;right:18px;z-index:8;display:grid;gap:4px}
+#plotTop .toolbar{position:static;margin-top:4px}
+#plotTop .view-title{position:static;line-height:1.4}
+#viewport #selectionCard,#viewport #contextCloud,#viewport #orientationPane{top:var(--plot-top,160px)}
+#viewport.analysis-open #selectionCard{top:var(--plot-top,160px);max-height:max(100px,calc(54% - var(--plot-top,160px) - 10px))}
+#viewport.near-mode #orientationPane{top:var(--plot-top,160px);max-height:calc(100% - var(--plot-top,160px) - 12px)}
+#viewport.near-mode #contextCloud{top:auto}
+#viewport.analysis-open #legend{bottom:calc(100% - var(--profile-top,54%) + 10px);max-height:var(--legend-space,180px);overflow-y:auto}
+.light-plot #sliceBestPanel{color:#52627a;border-color:#d9dfe7}
+.light-plot #sliceBestPanel h3,.light-plot #sliceBestPanel .measure strong{color:#52627a}
+.light-plot #selectSliceBest{background:#f4f6f8;border-color:#cbd3de;color:#52627a}
+@media(max-width:850px){#plotTop{left:10px;right:10px}}
+@media(pointer:coarse){#selectSliceBest{min-height:44px}}
+</style>
 </head>
 <body>
-<header><div><h1>最优点周围</h1><div class="subtitle">最优点邻域三维可视化</div></div><div class="badge">本地计算 · 离线可用</div></header>
+<header><h1>测算结果</h1></header>
 <main id="workspaceMain">
 <aside id="sidebar">
 <section>
@@ -159,6 +187,7 @@ main#workspaceMain.sidebar-collapsed #sidebarRail::after{content:"›"}
 <details id="initialRange"><summary>设置初始邻域范围</summary><p>每侧网格数。</p><div class="initial-fields"><label>X<input id="initialRx" type="number" min="1" step="1" value="4" aria-label="初始 X 邻域半径"></label><label>Y<input id="initialRy" type="number" min="1" step="1" value="4" aria-label="初始 Y 邻域半径"></label><label>Z<input id="initialRz" type="number" min="1" step="1" value="4" aria-label="初始 Z 邻域半径"></label></div><div class="row"><button id="saveInitialRange">保存初始范围</button><button id="useCurrentRange">使用当前半径</button></div><div id="initialStatus" class="hint" role="status"></div></details>
 <label class="field"><span>截面</span><select id="sliceAxis"><option value="-1">完整三维邻域</option><option value="0">固定 X 风电</option><option value="1">固定 Y 光伏</option><option value="2">固定 Z 储能</option></select></label>
 <div id="sliceControls"><div id="sliceValue"></div><input id="sliceIndex" type="range" min="0" max="0" value="0" aria-label="截面位置"></div>
+<div id="sliceBestAnnouncement" class="sr-only" role="status" aria-atomic="true"></div>
 <label><input id="showInvalid" type="checkbox" checked> 显示白色 NaN / 未求解点</label>
 <div class="row" style="margin-top:8px"><label><input id="gapEnabled" type="checkbox"> 目标差距 ≤</label><input id="gapInput" type="number" min="0" step="0.1" value="3" aria-label="目标差距百分比"><span>%</span></div>
 <div class="hint" id="gapHint">差距以全数据最优值为基准。</div>
@@ -186,16 +215,23 @@ main#workspaceMain.sidebar-collapsed #sidebarRail::after{content:"›"}
 </aside>
 <div id="sidebarRail" role="button" tabindex="0" aria-controls="sidebar" aria-expanded="true" ></div>
 <div id="viewport">
+<div id="plotTop">
+<div id="sliceBestPanel" role="group" aria-labelledby="sliceBestTitle">
+<h3 id="sliceBestTitle">最优解</h3>
+<div id="sliceBestDetails">等待数据</div>
+<button id="selectSliceBest" type="button" title="定位并选中最优点；展开曲面和剖面请使用选点卡片中的原有按钮" disabled>定位最优点</button>
+</div>
 <div class="toolbar controls"><button id="cloudView">返回点云</button><button id="closeSurface">收起曲面</button><button id="orbitButton">总览视角</button><button id="standButton">邻域导航</button><button id="overviewButton">返回总览</button><button id="fullButton">完整点云</button><button id="resetButton">回到预设邻域</button><button id="contextToggle" aria-pressed="false">隐藏全览图</button><button id="legendToggle" aria-pressed="false">隐藏图例</button><button id="axesToggle" aria-pressed="false">隐藏坐标轴</button><button id="xyButton">XY</button><button id="xzButton">XZ</button><button id="yzButton">YZ</button><select id="viewDirection" aria-label="导航观察方向"><option value="">选择观察方向</option><option value="0,-1">左侧 · X 减少</option><option value="0,1">右侧 · X 增加</option><option value="1,-1">后方 · Y 减少</option><option value="1,1">前方 · Y 增加</option><option value="2,-1">下方 · Z 减少</option><option value="2,1">上方 · Z 增加</option></select></div>
 <div id="drillTrail" class="view-title"></div>
 <div class="view-title" id="viewTitle"></div>
+</div>
 <div id="selectionCard" hidden><div class="card-head"><strong>所选采样点</strong><button id="dismissSelection" aria-label="收起选点卡片">×</button></div><div id="selectionSummary"></div><div id="selectionMetric"></div><div id="neighborQuick" class="neighbor-quick"></div><button id="surfaceView" class="analysis-action">展开该点的邻域曲面</button><button id="profileView" class="analysis-action">展开剖面与二阶变化</button><button id="recenterSurface" class="analysis-action">以此点更新曲面邻域</button></div>
 <section id="contextCloud" hidden><div class="card-head"><strong>全览图</strong><div class="context-actions"><button id="contextOverview">复位</button><button id="contextClose" aria-label="关闭全览图">×</button></div></div><div class="context-image"><canvas id="contextCanvas" width="220" height="140" aria-label="完整全览图概览"></canvas></div><div id="contextCaption"></div><div id="contextPointLegend" aria-label="全览图标记说明"><span class="context-key"><i class="context-key-dot best"></i>最优点</span><span class="context-key"><i class="context-key-dot selected"></i>当前点</span><span class="context-key context-key-third"><i class="context-key-dot surface"></i><span id="contextThirdLabel">曲面中心</span></span></div></section>
 <div id="orientationPane" hidden></div>
 <div id="axisLabels"></div>
 <div id="empty"><div><strong>载入数据开始</strong></div></div>
-<div id="legend" hidden><div class="legend-head"><strong id="legendName">LCOE</strong><button id="legendClose" type="button" aria-label="隐藏图例">×</button></div><div id="colorBar"></div><div class="legend-values data-number"><span id="colorMin"></span><span id="colorMax"></span></div><div class="secondary" id="legendNote">白色：无解点</div><div id="mainPointLegend" aria-label="特殊点图例"><span class="main-legend-key"><i class="main-legend-dot best"></i>最优点</span><span class="main-legend-key"><i class="main-legend-dot selected"></i>当前点</span><span class="main-legend-key"><i class="main-legend-dot missing"></i><span id="missingLegendLabel">无解点</span></span></div></div>
-<div id="profilePane"><div id="profileResizeHandle" aria-label="调整剖面分析区域高度"></div><div class="card-head"><strong>所选点的剖面与二阶变化</strong><button id="closeProfile">收起分析</button></div><div class="profile-controls"><label>剖面方向 <select id="profileAxis"><option value="0">X 风电</option><option value="1">Y 光伏</option><option value="2">Z 储能</option></select></label><label><input id="showFit" type="checkbox" checked> 显示局部二次拟合</label><button id="profileImage">剖面截图 PNG</button></div><div id="profileAnchor" class="numerical"></div><div class="profile-plots"><div class="profile-chart"><svg id="objectiveProfile" role="img" aria-label="可点击的 LCOE 剖面曲线"></svg></div><div class="profile-chart"><svg id="curvatureProfile" role="img" aria-label="可点击的二阶差分曲线"></svg></div></div><div id="profileReadout" class="numerical"></div><div id="fitReadout"></div><p class="profile-help">实线：原始数据；虚线：拟合。</p><div id="profileTooltip"></div></div>
+<div id="legend" hidden><div class="legend-head"><strong id="legendName">LCOE</strong><button id="legendClose" type="button" aria-label="隐藏图例">×</button></div><div id="colorBar"></div><div class="legend-values data-number"><span id="colorMin"></span><span id="colorMax"></span></div><div class="secondary" id="legendNote">白色：无解点</div><div id="mainPointLegend" aria-label="特殊点图例"><span id="sliceBestLegend" class="main-legend-key" hidden><i class="main-legend-dot slice-best" aria-hidden="true"></i>切面最优</span><span class="main-legend-key"><i class="main-legend-dot best"></i>最优点</span><span class="main-legend-key"><i class="main-legend-dot selected"></i>当前点</span><span class="main-legend-key"><i class="main-legend-dot missing"></i><span id="missingLegendLabel">无解点</span></span></div></div>
+<div id="profilePane"><div id="profileResizeHandle" aria-label="调整剖面分析区域高度"></div><div class="card-head"><strong>所选点的剖面与二阶变化</strong><button id="closeProfile">收起分析</button></div><div class="profile-controls"><label>剖面方向 <select id="profileAxis"><option value="0">X 风电</option><option value="1">Y 光伏</option><option value="2">Z 储能</option></select></label><label><input id="showFit" type="checkbox"> 显示局部二次拟合</label><button id="profileImage">剖面截图 PNG</button></div><div id="profileAnchor" class="numerical"></div><div class="profile-plots"><div class="profile-chart"><svg id="objectiveProfile" role="img" aria-label="可点击的 LCOE 剖面曲线"></svg></div><div class="profile-chart"><svg id="curvatureProfile" role="img" aria-label="可点击的二阶差分曲线"></svg></div></div><div id="profileReadout" class="numerical"></div><div id="fitReadout"></div><p class="profile-help">实线：原始数据；虚线：拟合。</p><div id="profileTooltip"></div></div>
 <div class="foot"><span id="interactionHint"></span><span id="countText" class="data-number"></span></div>
 <div id="tooltip" role="tooltip"></div>
 </div>
@@ -1748,7 +1784,29 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return true;
     });
   }
-  const api = { numeric, table, build, scale, world, gap, filter };
+  // A slice optimum is computed over the entire fixed-coordinate plane, before view filters.
+  const sliceCache = new WeakMap();
+  function sliceOptimum(model, axis, value) {
+    if (!model || !Number.isInteger(axis) || axis < 0 || axis > 2 || !Number.isFinite(value)) return null;
+    let cached = sliceCache.get(model);
+    if (!cached) { cached = new Map(); sliceCache.set(model, cached); }
+    const key = axis + '|' + value + '|' + model.sense;
+    if (cached.has(key)) return cached.get(key);
+    let best = null, total = 0;
+    const valid = [], tolerance = model.steps[axis] * 1e-6;
+    for (const p of model.points) {
+      if (Math.abs(p.xyz[axis] - value) > tolerance) continue;
+      total++;
+      if (!Number.isFinite(p.value)) continue;
+      valid.push(p);
+      if (!best || (model.sense === 'max' ? p.value > best.value : p.value < best.value)) best = p;
+    }
+    const ties = best ? valid.filter(p => Math.abs(p.value - best.value) <= Math.max(1e-12, Math.abs(best.value) * 1e-10)).length : 0;
+    const result = { axis, value, total, valid: valid.length, best, ties };
+    cached.set(key, result);
+    return result;
+  }
+  const api = { numeric, table, build, scale, world, gap, filter, sliceOptimum };
   root.PointCloudCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2760,9 +2818,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   const C = window.PointCloudCore, A = window.PointCloudAnalysis, $ = id => document.getElementById(id);
   const pristine = '<!doctype html>\n' + document.documentElement.outerHTML;
   const state = { dataset: null, table: null, model: null, scales: [1,1,1], shown: [], eligible: 0,
-    mode: 'orbit', view:'cloud', yaw: Math.PI / 4, pitch: .48, labels: [], picked: null, renderCount: 0,
+    sliceBest:null,sliceBestInView:false,mode: 'orbit', view:'cloud', yaw: Math.PI / 4, pitch: .48, labels: [], picked: null, renderCount: 0,
     profileExpanded:false,surfaceAnchor:null,pointCardOpen:false,axesVisible:true,initialRadii:[4,4,4],cloudBookmark:null,nearBookmark:null,contextClosed:false,legendClosed:false,sidebarCollapsed:false,profileTopRatio:.54 };
   let renderer, scene, camera, controls, pointCloud = null, axes = null, marker = null, originMarker = null, sliceBestMarker = null;
+  let sliceAnnouncementTimer = null;
   const viewport = $('viewport'), raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   const axisColors = [0xff8590, 0x72d9b0, 0x80b8ff];
   const presets={plasma:['#0d0887','#7e03a8','#cc4778','#f89540','#f0f921'],viridis:['#440154','#3b528b','#21918c','#5ec962','#fde725'],turbo:['#30123b','#4667e0','#1bd0d5','#67eb69','#efcc39','#fa7b17','#a31304'],cividis:['#00224e','#414d6b','#7f7c75','#bcae6c','#fee838'],coolwarm:['#3b4cc0','#8db0fe','#dddddd','#f4987a','#b40426']};
@@ -2796,10 +2855,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         const width = panel.offsetWidth || panel.getBoundingClientRect().width || 1;
         const height = panel.offsetHeight || panel.getBoundingClientRect().height || 1;
         const maxLeft = Math.max(margin, viewport.clientWidth - width - margin);
-        const maxTop = Math.max(margin, viewport.clientHeight - height - margin);
+        const aboveProfile = key === 'legend' && state.profileExpanded;
+        const minTop = aboveProfile ? plotSize().top : margin;
+        const bottom = aboveProfile ? $('profilePane').offsetTop - 10 : viewport.clientHeight - margin;
+        const maxTop = Math.max(minTop, bottom - height);
         return {
           left: Math.min(Math.max(margin, left), maxLeft),
-          top: Math.min(Math.max(margin, top), maxTop)
+          top: Math.min(Math.max(minTop, top), maxTop)
         };
       }
       function place(left, top, markMoved = true) {
@@ -2813,8 +2875,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         if (event.button != null && event.button !== 0) return;
         if (event.target.closest?.('button,a,input,select,textarea,label')) return;
         const pos = panelPosition(); if (!pos) return;
-        place(pos.left, pos.top, false);
-        dragging = { id: event.pointerId, startX: event.clientX, startY: event.clientY, left: Number.parseFloat(panel.style.left), top: Number.parseFloat(panel.style.top) };
+        dragging = { id: event.pointerId, startX: event.clientX, startY: event.clientY, left: pos.left, top: pos.top };
         panel.classList.add('floating-dragging');
         try { handle.setPointerCapture?.(event.pointerId); } catch (_) {}
         event.preventDefault();
@@ -2890,7 +2951,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   const surfaceCenter=()=>state.surfaceAnchor?.xyz||state.model.origin;
   const navigationAnchor=()=>state.model?.best?.xyz||state.model?.origin||[0,0,0];
   function cameraRawPosition(){return camera.position.toArray().map((v,a)=>v*state.scales[a]+state.model.origin[a]);}
-  function plotSize(){const top=window.innerWidth>1150?105:130;const profileBoundary=state.profileExpanded?Math.max(top+80,viewport.clientHeight*(Number.isFinite(state.profileTopRatio)?state.profileTopRatio:.54)):viewport.clientHeight;return {w:Math.max(1,viewport.clientWidth),h:Math.max(80,Math.floor(profileBoundary)-top),top};}
+  function plotSize(){const top=$('plotTop').offsetTop+$('plotTop').offsetHeight+8;const profileBoundary=state.profileExpanded?Math.max(top+80,viewport.clientHeight*(Number.isFinite(state.profileTopRatio)?state.profileTopRatio:.54)):viewport.clientHeight;return {w:Math.max(1,viewport.clientWidth),h:Math.max(80,Math.floor(profileBoundary)-top),top};}
   function projectPoint(p){const size=plotSize(),v=new THREE.Vector3(...displayWorld(p)),local=v.clone().applyMatrix4(camera.matrixWorldInverse),q=v.project(camera);return {x:(q.x*.5+.5)*size.w,y:(-q.y*.5+.5)*size.h,width:size.w,height:size.h,inFront:local.z<0,visible:q.z>=-1&&q.z<=1&&Math.abs(q.x)<=1&&Math.abs(q.y)<=1};}
   function displayWorld(p){return state.view==='surface'&&surfaceFrame?[...surfaceFrame.axes.map(a=>(p.xyz[a]-surfaceCenter()[a])/state.scales[a]),(p.value-surfaceFrame.base)*surfaceFrame.zScale]:C.world(p,state.model,state.scales);}
   function applyColors(){colorStops=$('paletteSelect').value==='custom'?['colorLow','colorMid','colorHigh'].map(id=>$(id).value):(presets[$('paletteSelect').value]||presets.plasma).slice();if($('reverseColors').checked)colorStops.reverse();palette=colorStops.map(s=>new THREE.Color(s));$('customColors').style.display=$('paletteSelect').value==='custom'?'flex':'none';$('manualColorFields').style.display=$('colorDomain').value==='manual'?'block':'none';viewport.classList.toggle('light-plot',light());$('profilePane').classList.toggle('light-plot',light());renderer.setClearColor(light()?0xffffff:0x101722,1);}
@@ -2909,7 +2970,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
   function applyProfileTopRatio(ratio, doResize=true) {
     const pane=$('profilePane'); if(!pane||!viewport)return;
-    const minTop=window.innerWidth>1150?118:143, minHeight=180, bottom=45;
+    const minTop=plotSize().top+80, minHeight=180, bottom=45;
     const maxTop=Math.max(minTop,viewport.clientHeight-bottom-minHeight);
     const raw=Number.isFinite(Number(ratio))?Number(ratio):.54;
     const top=Math.min(maxTop,Math.max(minTop,viewport.clientHeight*raw));
@@ -2921,8 +2982,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const handle=$('profileResizeHandle'),pane=$('profilePane');if(!handle||!pane)return;
     let drag=null;
     const finish=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;handle.classList.remove('dragging');try{handle.releasePointerCapture?.(e.pointerId);}catch(_){ }e.preventDefault();};
-    handle.addEventListener('pointerdown',e=>{if(e.button!=null&&e.button!==0)return;const vr=viewport.getBoundingClientRect();drag={id:e.pointerId,offset:e.clientY-(pane.getBoundingClientRect().top-vr.top)};handle.classList.add('dragging');try{handle.setPointerCapture?.(e.pointerId);}catch(_){ }e.preventDefault();});
-    handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const vr=viewport.getBoundingClientRect();const minTop=window.innerWidth>1150?118:143,minHeight=180,bottom=45,maxTop=Math.max(minTop,viewport.clientHeight-bottom-minHeight);const top=Math.min(maxTop,Math.max(minTop,e.clientY-vr.top-drag.offset));state.profileTopRatio=viewport.clientHeight?top/viewport.clientHeight:.54;pane.style.top=`${top}px`;pane.style.bottom=`${bottom}px`;resize();floatingWindows?.clamp();contextCloud?.update();dirty=true;e.preventDefault();});
+    handle.addEventListener('pointerdown',e=>{if(e.button!=null&&e.button!==0)return;drag={id:e.pointerId,offset:e.clientY-pane.getBoundingClientRect().top};handle.classList.add('dragging');try{handle.setPointerCapture?.(e.pointerId);}catch(_){ }e.preventDefault();});
+    handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const vr=viewport.getBoundingClientRect();applyProfileTopRatio((e.clientY-vr.top-drag.offset)/viewport.clientHeight,true);e.preventDefault();});
     handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
     window.addEventListener('resize',()=>{if(state.profileExpanded)requestAnimationFrame(()=>applyProfileTopRatio(state.profileTopRatio,true));},{passive:true});
   }
@@ -2939,7 +3000,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     controls = new THREE.OrbitControls(camera,renderer.domElement);
     controls.enablePan = false; controls.enableDamping = false; controls.target.set(0,0,0);
     controls.minDistance = .15; controls.addEventListener('change',() => dirty = true);
-    new ResizeObserver(resize).observe(viewport); resize();
+    const layoutObserver=new ResizeObserver(resize);layoutObserver.observe(viewport);layoutObserver.observe($('plotTop'));resize();
     renderer.domElement.addEventListener('pointerdown', onDown);
     renderer.domElement.addEventListener('pointermove', onMove);
     renderer.domElement.addEventListener('pointerup', onUp);
@@ -2954,12 +3015,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
   function resize() {
     if (!renderer) return;
-    const {w,h,top}=plotSize();renderer.setSize(w,h);Object.assign(renderer.domElement.style,{height:h+'px',position:'absolute',left:'0',top:top+'px'});Object.assign($('axisLabels').style,{top:top+'px',height:h+'px',bottom:'auto'});camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;
+    if(state.profileExpanded)applyProfileTopRatio(state.profileTopRatio,false);
+    const {w,h,top}=plotSize();viewport.style.setProperty('--plot-top',top+'px');
+    if(state.profileExpanded){const boundary=$('profilePane').offsetTop;viewport.style.setProperty('--profile-top',boundary+'px');viewport.style.setProperty('--legend-space',Math.max(0,boundary-top-10)+'px');}
+    renderer.setSize(w,h);Object.assign(renderer.domElement.style,{height:h+'px',position:'absolute',left:'0',top:top+'px'});Object.assign($('axisLabels').style,{top:top+'px',height:h+'px',bottom:'auto'});camera.aspect=w/h;camera.updateProjectionMatrix();floatingWindows?.clamp();dirty=true;
   }
   function frame() {
     requestAnimationFrame(frame);
     if (!dirty) return;
-    if(state.model){if(state.mode==='near')controls.target.set(...C.world({xyz:navigationAnchor()},state.model,state.scales));else controls.target.set(0,0,0);controls.update();}
+    if(state.model)controls.update();
     renderer.render(scene,camera);updateLabels();orientation?.update();contextCloud?.update();state.renderCount++;dirty=false;
   }
   function options() {
@@ -3050,13 +3114,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       if(settings?.anchor)state.picked=m.points.find(p=>p.xyz.every((v,a)=>v===settings.anchor[a]))||null;
       selectPoint(state.picked||m.best,false);
       if(['stand','near'].includes(settings?.mode)&&state.view==='cloud')enterNavigation(true);
-      if(settings?.cameraPosition?.length===3&&settings.cameraPosition.every(Number.isFinite)&&Math.hypot(...settings.cameraPosition)>0){camera.position.set(...settings.cameraPosition);controls.target.set(...(state.mode==='near'?C.world({xyz:navigationAnchor()},m,state.scales):[0,0,0]));controls.update();dirty=true;}
+      if(settings?.cameraPosition?.length===3&&settings.cameraPosition.every(Number.isFinite)&&Math.hypot(...settings.cameraPosition)>0){camera.position.set(...settings.cameraPosition);const savedTarget=settings.cameraTarget;controls.target.set(...(savedTarget?.length===3&&savedTarget.every(Number.isFinite)?savedTarget:state.mode==='near'?C.world({xyz:navigationAnchor()},m,state.scales):[0,0,0]));controls.update();dirty=true;}
       if(Number.isFinite(settings?.fov)){camera.fov=THREE.MathUtils.clamp(settings.fov,25,110);camera.updateProjectionMatrix();dirty=true;}
       floatingWindows?.restore(settings?.floatingWindows);
     } catch(error) { clearView(); status(error.message,true); }
   }
   function clearView() {
-    state.model=null; document.body.classList.remove('loaded'); $('legend').hidden=true;
+    state.model=null; state.sliceBest=null; state.sliceBestInView=false; updateSliceBestInfo(); document.body.classList.remove('loaded'); $('legend').hidden=true;
     disposeObject(pointCloud);disposeObject(axes);disposeObject(marker);disposeObject(originMarker);disposeObject(sliceBestMarker);disposeObject(surfaceMesh);disposeObject(surfaceLines);disposeObject(navigationMarkers);surfaceMesh=surfaceLines=surfaceFrame=navigationMarkers=null;orientation?.clear();contextCloud?.clear();
     pointCloud=axes=marker=originMarker=sliceBestMarker=null; $('axisLabels').replaceChildren(); state.labels=[];
     $('empty').style.display='flex';$('tooltip').style.display='none';$('viewTitle').textContent='';$('countText').textContent='';
@@ -3076,6 +3140,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     if(state.view==='surface'&&Number($('sliceAxis').value)<0){$('sliceAxis').value='2';configureSlice();}
     const m=state.model,o=options();state.scales=C.scale(m,$('scaleMode').value);applyColors();
     const center=state.view==='surface'?surfaceCenter():state.mode==='near'?navigationAnchor():m.origin,selected=C.filter({...m,origin:center},o);state.eligible=selected.length;
+    state.sliceBest=C.sliceOptimum(m,o.sliceAxis,o.sliceValue);
+    state.sliceBestInView=!!state.sliceBest?.best&&selected.includes(state.sliceBest.best);
     const cap=150000;
     state.shown=state.view==='surface'?selected.filter(p=>Number.isFinite(p.value)):selected;
     const beforeSampling=state.shown.length;
@@ -3083,6 +3149,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       const stride=Math.ceil(state.shown.length/(cap-1));state.shown=state.shown.filter((_,i)=>i%stride===0);
       if(m.best&&selected.includes(m.best)&&!state.shown.includes(m.best))state.shown.push(m.best);
     }
+    if(state.sliceBestInView&&!state.shown.includes(state.sliceBest.best))state.shown.push(state.sliceBest.best);
     const finite=( $('colorDomain').value==='global'?m.points:selected).filter(p=>p.value!=null);
     let min=Infinity,max=-Infinity;for(const p of finite){min=Math.min(min,p.value);max=Math.max(max,p.value);}
     const autoRange=finite.length?[min,max]:[0,1];
@@ -3098,7 +3165,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     });
     surfaceFrame=null;disposeObject(surfaceMesh);disposeObject(surfaceLines);surfaceMesh=surfaceLines=null;
     if(state.view==='surface')prepareSurface(selected,o);
-    buildPoints();buildAxes();buildOrigin();buildSliceBestMarker();buildNavigationMarkers();buildNeighbors();
+    buildPoints();buildAxes();buildOrigin();buildSliceBestMarker();updateSliceBestInfo();buildNavigationMarkers();buildNeighbors();
     if(state.view==='surface'){buildSurface(selected);buildSurfaceCurves();}
     ['rx','ry','rz'].forEach((id,a)=>{ $(id+'Label').textContent='±'+o.radii[a]+' 格 / '+num(o.radii[a]*m.steps[a])+units()[a]; });
     $('radiusControls').style.opacity=o.local?'1':'.45';
@@ -3160,17 +3227,46 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
   function buildSliceBestMarker() {
     disposeObject(sliceBestMarker); sliceBestMarker=null;
-    if(state.view!=='surface'||!surfaceFrame)return;
-    const points=state.shown.filter(p=>Number.isFinite(p.value));
-    const best=points.reduce((b,p)=>!b||(state.model.sense==='min'?p.value<b.value:p.value>b.value)?p:b,null);
-    if(!best)return;
-    // 只画空心线框球，不覆盖原始采样点颜色；即使与全局最优或当前点重合也仍可辨认。
-    const halo=new THREE.Mesh(
-      new THREE.SphereGeometry(.205,18,12),
-      new THREE.MeshBasicMaterial({color:0x35d7ff,wireframe:true,transparent:true,opacity:.98,depthTest:false,depthWrite:false})
-    );
-    halo.position.set(...displayWorld(best)); halo.renderOrder=7; halo.userData.pointId=best.id;
-    sliceBestMarker=halo; scene.add(sliceBestMarker);
+    const best=state.sliceBest?.best;
+    if(!best||!state.sliceBestInView)return;
+    const position=displayWorld(best),geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(position,3));
+    const material=new THREE.ShaderMaterial({
+      uniforms:{pointSize:{value:28*renderer.getPixelRatio()}},
+      vertexShader:'uniform float pointSize; void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_PointSize=pointSize;}',
+      fragmentShader:'void main(){float r=length(gl_PointCoord-vec2(0.5));if(r<0.29||r>0.48)discard;vec3 c=(r<0.34||r>0.43)?vec3(0.04,0.08,0.12):vec3(0.21,0.84,1.0);gl_FragColor=vec4(c,1.0);}',
+      depthTest:false,depthWrite:false,transparent:true
+    });
+    sliceBestMarker=new THREE.Points(geometry,material);
+    sliceBestMarker.onBeforeRender=()=>{material.uniforms.pointSize.value=28*renderer.getPixelRatio();};
+    sliceBestMarker.renderOrder=8;sliceBestMarker.frustumCulled=false;sliceBestMarker.userData.pointId=best.id;
+    scene.add(sliceBestMarker);
+  }
+  function updateSliceBestInfo() {
+    clearTimeout(sliceAnnouncementTimer);
+    const result=state.sliceBest,best=result?result.best:state.model?.best,details=$('sliceBestDetails');
+    $('sliceBestTitle').textContent=result?'当前切面最优解':'全局最优解';
+    details.replaceChildren();$('selectSliceBest').disabled=!best;
+    $('sliceBestLegend').hidden=!result?.best||!state.sliceBestInView;
+    if(!state.model){details.textContent='等待有效数据';$('sliceBestAnnouncement').textContent='';return;}
+    if(best){
+      names().forEach((name,a)=>addMeasure(details,name,num(best.xyz[a])+units()[a]));
+    }else{
+      details.textContent=result?(result.total?'当前切面没有有效的目标值。':'当前切面没有采样点。'):'当前数据没有有效的目标值。';
+    }
+    const message=$('sliceBestTitle').textContent+'。'+(best?best.xyz.map((v,a)=>names()[a]+num(v)+units()[a]).join('，')+'。':details.textContent);
+    sliceAnnouncementTimer=setTimeout(()=>{if($('sliceBestAnnouncement').textContent!==message)$('sliceBestAnnouncement').textContent=message;},350);
+  }
+  function revealSliceBest() {
+    const best=state.sliceBest?state.sliceBest.best:state.model?.best;if(!best)return false;
+    if(!state.shown.includes(best)){
+      $('localOnly').checked=false;$('gapEnabled').checked=false;rebuild(false);
+    }
+    selectPoint(best,true,false);
+    const shift=new THREE.Vector3(...displayWorld(best)).sub(controls.target);
+    camera.position.add(shift);controls.target.add(shift);controls.update();dirty=true;
+    clearTimeout(sliceAnnouncementTimer);$('sliceBestAnnouncement').textContent='已定位并选中'+(state.sliceBest?'当前切面':'全局')+'最优点。可用原选点卡片继续展开分析。';
+    return true;
   }
   function updateViewUI(){
     const surface=state.view==='surface',near=state.mode==='near';
@@ -3256,12 +3352,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   function updateLabels() {
     camera.updateMatrixWorld();const {w,h}=plotSize();const occupied=[];
     // Place the origin annotation first. Tick labels yield to it and to toolbar/footer areas.
-    const priority=l=>l.kind==='origin-label'?4:l.kind==='direction-label'?3:l.kind==='axis-title'?2:1;
+    const priority=l=>l.kind==='slice-best-label'?5:l.kind==='origin-label'?4:l.kind==='direction-label'?3:l.kind==='axis-title'?2:1;
     for(const l of [...state.labels].sort((a,b)=>priority(b)-priority(a))){
-      const p=l.point.clone().project(camera);const isOrigin=l.kind==='origin-label';let x=(p.x*.5+.5)*w,y=(-p.y*.5+.5)*h+(isOrigin?26:0);
+      const p=l.point.clone().project(camera);const isOrigin=l.kind==='origin-label';let x=(p.x*.5+.5)*w,y=(-p.y*.5+.5)*h+(isOrigin?26:l.kind==='slice-best-label'?-28:0);
       const width=l.element.offsetWidth||100,height=l.element.offsetHeight||18;
       let visible=p.z>=-1&&p.z<=1&&x>width/2+5&&x<w-width/2-5&&y>15&&y<h-45;
-      if(!state.axesVisible&&!['origin-label','direction-label'].includes(l.kind))visible=false;
+      if(!state.axesVisible&&!['origin-label','direction-label','slice-best-label'].includes(l.kind))visible=false;
       const rect={x:x-width/2,y:y-height/2,w:width,h:height};
       if(visible&&occupied.some(r=>rect.x<r.x+r.w+4&&rect.x+rect.w>r.x-4&&rect.y<r.y+r.h+4&&rect.y+rect.h>r.y-4))visible=false;
       l.element.style.display=visible?'block':'none';l.screen=visible?{x,y}:null;
@@ -3337,12 +3433,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
   function download(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
   function saveHTML(){if(!state.model)return;const payload={...state.dataset,settings:getSettings()};const json=JSON.stringify(payload).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');const html=pristine.replace(/(<script id="embedded-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);download(new Blob([html],{type:'text/html;charset=utf-8'}),'最优点周围_含数据.html');}
-  function savePNG(){if(!state.model)return;updateLabels();const {w,h}=plotSize(),header=100,footer=85,height=h+header+footer,canvas=document.createElement('canvas'),factor=Number($('exportScale').value),oldRatio=renderer.getPixelRatio();
+  function savePNG(){if(!state.model)return;updateLabels();const {w,h}=plotSize(),header=state.sliceBest?124:100,footer=85,height=h+header+footer,canvas=document.createElement('canvas'),factor=Number($('exportScale').value),oldRatio=renderer.getPixelRatio();
     canvas.width=w*factor;canvas.height=height*factor;const context=canvas.getContext('2d');context.scale(factor,factor);context.fillStyle=light()?'#ffffff':'#101722';context.fillRect(0,0,w,height);
     renderer.setPixelRatio(factor);renderer.render(scene,camera);context.drawImage(renderer.domElement,0,header,w,h);renderer.setPixelRatio(oldRatio);renderer.render(scene,camera);
     context.textAlign='center';context.textBaseline='middle';context.font='12px Microsoft YaHei,Segoe UI,sans-serif';
     for(const l of state.labels)if(l.screen){context.fillStyle=light()&&l.kind==='origin-label'?'#946100':l.color;context.fillText(l.text,l.screen.x,l.screen.y+header);}
-    context.textAlign='left';context.fillStyle=light()?'#172b46':'#edf2f8';context.font='16px Microsoft YaHei,Segoe UI,sans-serif';context.fillText(state.dataset.name,20,25);context.font='12px Microsoft YaHei,Segoe UI,sans-serif';context.fillText((state.view==='surface'?'邻域中心':originKind())+': ('+(state.view==='surface'?surfaceCenter():state.model.origin).map(v=>num(v)).join(', ')+')',20,49);context.fillText($('viewTitle').textContent,20,72);context.fillStyle=light()?'#52627a':'#a9b6c6';context.fillText($('countText').textContent,20,height-20);
+    context.textAlign='left';context.fillStyle=light()?'#172b46':'#edf2f8';context.font='16px Microsoft YaHei,Segoe UI,sans-serif';context.fillText(state.dataset.name,20,25);context.font='12px Microsoft YaHei,Segoe UI,sans-serif';context.fillText((state.view==='surface'?'邻域中心':originKind())+': ('+(state.view==='surface'?surfaceCenter():state.model.origin).map(v=>num(v)).join(', ')+')',20,49);context.fillText($('viewTitle').textContent,20,72);if(state.sliceBest){const p=state.sliceBest.best;context.fillText(p?'切面最优 ('+p.xyz.map(v=>num(v)).join(', ')+') · '+state.model.names[3]+' '+num(p.value,10)+metricUnit():'当前切面没有有效的目标值',20,96);}context.fillStyle=light()?'#52627a':'#a9b6c6';context.fillText($('countText').textContent,20,height-20);
     const x=w-232,y=height-58,grad=context.createLinearGradient(x,y,x+200,y);colorStops.forEach((color,i)=>grad.addColorStop(i/(colorStops.length-1),color));context.fillStyle=colorRange[0]===colorRange[1]?colorStops[Math.floor(colorStops.length/2)]:grad;context.fillRect(x,y,200,9);context.fillStyle=light()?'#172b46':'#edf2f8';context.fillText(state.model.names[3]+metricUnit(),x,y-12);context.fillText($('colorMin').textContent,x,y+25);context.textAlign='right';context.fillText($('colorMax').textContent,x+200,y+25);canvas.toBlob(blob=>{if(blob)download(blob,state.view==='surface'?'LCOE_曲面.png':'最优点邻域.png');},'image/png');}
   $('loadButton').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',()=>{if($('fileInput').files[0])importFile($('fileInput').files[0]);});
   $('sheetSelect').addEventListener('change',()=>{try{chooseSheet();}catch(error){clearView();status(error.message,true);}});
@@ -3374,6 +3470,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   ['cloud','surface','profile'].forEach(v=>$(v+'View').addEventListener('click',()=>changeView(v)));
   $('openProfiles').addEventListener('click',()=>changeView('profile'));
   $('selectBest').addEventListener('click',()=>{if(state.model?.best)selectPoint(state.model.best);});
+  $('selectSliceBest').addEventListener('click',revealSliceBest);
   $('surfaceImageButton').addEventListener('click',()=>{if(state.view!=='surface')changeView('surface');savePNG();});
   viewport.addEventListener('dragover',e=>e.preventDefault());viewport.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files[0])importFile(e.dataTransfer.files[0]);});
   try{initializeRenderer();profiles=PointCloudProfiles.create({state,$,num,names,units,selectPoint:p=>selectPoint(p,false,true),colorFor,download});orientation=PointCloudOrientation.create({state,$,num,names,units,getCamera:()=>camera,cameraRawPosition,getAnchor:navigationAnchor,neighbors:()=>neighborRecords(navigationAnchor()),projectPoint,lookDirection});contextCloud=PointCloudContext.create({state,$,num,names,colorFor,getScales:()=>state.scales,getCamera:()=>camera,getModel:()=>state.model,getCameraRaw:cameraRawPosition,getSurfaceInfo:()=>surfaceFrame?{fixedAxis:surfaceFrame.fixedAxis,fixedValue:surfaceFrame.fixedValue,axes:surfaceFrame.axes.slice(),center:surfaceCenter().slice()}:null,getSurfacePoints:()=>state.view==='surface'?state.shown.slice():[],onOverview:()=>{if(state.view==='surface')collapseSurface();else exitNavigation();}});floatingWindows=createFloatingWindowManager();const data=JSON.parse($('embedded-data').textContent);if(data)receiveDataset(data,data.settings);}catch(error){status('图形初始化失败：'+error.message+'。请使用支持 WebGL 的 Edge / Chrome 打开。',true);}
@@ -3384,6 +3481,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     surface:surfaceFrame?{axes:surfaceFrame.axes,fixedAxis:surfaceFrame.fixedAxis,fixedValue:surfaceFrame.fixedValue,triangles:surfaceFrame.triangles,base:surfaceFrame.base,zScale:surfaceFrame.zScale}:null,
     selected:state.picked?.xyz,profileExpanded:state.profileExpanded,profileTopRatio:state.profileTopRatio,sidebarCollapsed:state.sidebarCollapsed,legendClosed:state.legendClosed,surfaceAnchor:state.surfaceAnchor?.xyz,pointCardOpen:state.pointCardOpen,axesVisible:state.axesVisible,initialRadii:state.initialRadii.slice(),orientation:orientation?.snapshot(),context:contextCloud?.snapshot(),plotSize:plotSize(),cameraDistance:camera?.position.distanceTo(controls.target),minDistance:controls?.minDistance,
     neighbors:state.model&&state.picked?neighborRecords(state.picked.xyz).map(r=>({xyz:r.xyz,direction:r.direction,axis:r.axis,value:r.value,status:r.status,objectiveGap:r.objectiveGap,distanceRaw:r.distanceRaw})):[],profiles:profiles?.snapshot(),evidence:evidence?{rank:evidence.rank,second:evidence.secondDistinct,neighbors:evidence.neighborhoodSummary}:null,
+    sliceBest:state.sliceBest?{axis:state.sliceBest.axis,value:state.sliceBest.value,best:state.sliceBest.best,valid:state.sliceBest.valid,total:state.sliceBest.total,ties:state.sliceBest.ties,inView:state.sliceBestInView,markerVisible:!!sliceBestMarker,markerPointId:sliceBestMarker?.userData.pointId}:null,
     firstPointColor:pointCloud?.geometry.attributes.color.array.slice(0,3),firstSurfaceColor:surfaceMesh?.geometry.attributes.color.array.slice(0,3),slice:optionsSafe(),renderCount:state.renderCount}),
     project:(xyz)=>{if(!state.model)return null;const p=state.model.points.find(p=>p.xyz.every((v,a)=>v===xyz[a]))||{xyz,value:state.model.best?.value};const v=new THREE.Vector3(...displayWorld(p)).project(camera);const r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x*.5+.5)*r.width,y:r.top+(-v.y*.5+.5)*r.height,z:v.z};}};
   function optionsSafe(){return state.model?options():null;}
